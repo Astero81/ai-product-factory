@@ -7,9 +7,15 @@ function fakeIo(tty = true) {
   const input = {
     isTTY: tty,
     listeners: {},
-    setRawMode() {},
+    raw: false,
+    resumed: false,
+    setRawMode(v) { this.raw = v; },
+    resume() { this.resumed = true; },
     on(ev, fn) {
       (this.listeners[ev] ||= []).push(fn);
+    },
+    removeListener(ev, fn) {
+      this.listeners[ev] = (this.listeners[ev] || []).filter((f) => f !== fn);
     },
     removeAllListeners(ev) {
       if (ev) this.listeners[ev] = [];
@@ -31,6 +37,17 @@ async function press(io, key) {
     fn(undefined, key);
   }
 }
+
+test("choose: resumes input and enables raw mode", async () => {
+  const io = fakeIo();
+  const p = choose("Pick", ITEMS, 0, null, io);
+  assert.equal(io.input.raw, true);
+  assert.equal(io.input.resumed, true);
+  await press(io, { name: "return" });
+  await p;
+  assert.equal(io.input.raw, false);
+  assert.equal(io.input.listeners.keypress.length, 0);
+});
 
 test("choose: arrow down moves the marker", async () => {
   const io = fakeIo();
@@ -84,4 +101,5 @@ test("choose: non-TTY returns the default value", async () => {
   const io = fakeIo(false);
   const value = await choose("Pick", ITEMS, 2, null, io);
   assert.equal(value, "luna");
+  assert.equal(io.input.resumed, false);
 });

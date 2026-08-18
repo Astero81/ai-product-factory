@@ -3,6 +3,12 @@
 All notable changes to **Autonomous Product Factory** are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.7.3] — 2026-08-18
+
+### Fixed
+
+- Wizard crashed right after showing a selection prompt ("Detected unsettled top-level await") when the prompt followed a text question: `choose()` now resumes stdin, keeping the process alive while waiting for input. Verified end-to-end through a real PTY (ConPTY): full interactive install with arrow navigation, including the Impeccable hook prompt.
+
 ## [2.7.2] — 2026-08-18
 
 ### Fixed
