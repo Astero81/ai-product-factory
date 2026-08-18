@@ -3,6 +3,17 @@
 All notable changes to **Autonomous Product Factory** are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.7.2] — 2026-08-18
+
+### Fixed
+
+- Interactive wizard now supports real arrow-key navigation (Up/Down move the selection, Enter confirms, digits jump to an item); previously the prompt only accepted numbers.
+- `apf-codex install` failed on Windows with "Failed to install/update Impeccable": `npm.cmd` cannot be spawned directly (`EINVAL`), so the installer now runs it through the shell on Windows. Verified from cmd, PowerShell, and Git Bash, for both install and update paths.
+
+### Added
+
+- Unit tests for the interactive `choose()` prompt (arrow navigation, clamping, digit jumps, non-TTY fallback).
+
 ## [2.7.1] — 2026-08-18
 
 ### Added
