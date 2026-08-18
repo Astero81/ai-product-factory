@@ -1,6 +1,6 @@
 {
   "name": "autonomous-product-factory-codex-installer",
-  "version": "2.7.0",
+  "version": "2.7.1",
   "description": "Interactive installer for Autonomous Product Factory for OpenAI Codex with model and language selection.",
   "type": "module",
   "author": "Astero81",

@@ -3,7 +3,7 @@
 All notable changes to **Autonomous Product Factory** are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [2.7.1] — Unreleased
+## [2.7.1] — 2026-08-18
 
 ### Added
 
@@ -96,4 +96,5 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Added current Codex custom agents with role-specific model/reasoning settings.
 - Added Impeccable Codex project installer and `/hooks` approval instructions.
 
+[2.7.1]: https://github.com/Astero81/ai-product-factory/releases/tag/v2.7.1
 [2.7.0]: https://github.com/Astero81/ai-product-factory/releases/tag/v2.7.0
