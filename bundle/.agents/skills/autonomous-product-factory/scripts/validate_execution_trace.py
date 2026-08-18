@@ -16,9 +16,9 @@ for i,r in enumerate(rs,1):
     if ev in {"PROGRESS","ACCEPTANCE_MET"} and not r.get("progress_evidence"): die(f"{i}: missing progress evidence")
     if ev in {"NO_PROGRESS","REGRESSION"} and not r.get("failure_signature"): die(f"{i}: missing signature")
     np=np+1 if ev=="NO_PROGRESS" else 0
-    if np>pol["max_consecutive_no_progress"]: die("no-progress budget exceeded")
     sig=r.get("failure_signature"); strat=r.get("strategy")
     same=same+1 if ev=="NO_PROGRESS" and sig and sig==psig and strat==pstrat else 0
     if same>pol["max_same_failure_signature_without_strategy_change"]: die("same failure repeated without strategy change")
+    if np>pol["max_consecutive_no_progress"]: die("no-progress budget exceeded")
     if sig: psig,pstrat=sig,strat
 print(f"VALID: {len(rs)} iterations")

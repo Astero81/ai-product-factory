@@ -3,6 +3,22 @@
 All notable changes to **Autonomous Product Factory** are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.7.1] — Unreleased
+
+### Added
+
+- Comprehensive test suite:
+  - Node (`node --test`): TOML patching, fs-utils, i18n, installer parseArgs/doctor, CLI end-to-end (install EN/RU, configure, update, doctor, config backups);
+  - Python (`unittest`): all 23 bundled scripts — validators, workflow scripts, runtime service manager, timeout helper;
+  - CI runs both suites (`npm test`, `python3 -m unittest`).
+
+### Fixed
+
+- `apf-codex doctor` now verifies presence of all 22 expected subagents (previously only reported on files that exist).
+- Corrected Russian localization of reasoning/worker effort labels.
+- `validate_execution_trace.py`: same-signature-without-strategy-change rule was unreachable (no-progress budget fired first); check order fixed.
+- Prompting without a TTY falls back to defaults instead of failing.
+
 ## [2.7.0] — 2026-08-18
 
 ### Added

@@ -44,7 +44,21 @@
 
 ## Быстрый старт
 
-Установите Node.js ≥ 20, затем в директории проекта:
+**Шаг 1 — установка из npm** (одноразово; даёт CLI `apf-codex`, доступный в любой директории):
+
+```bash
+npm install -g autonomous-product-factory-codex-installer
+```
+
+Требуется Node.js ≥ 20. Пакет опубликован в npm-реестре: [`autonomous-product-factory-codex-installer`](https://www.npmjs.com/package/autonomous-product-factory-codex-installer).
+
+**Шаг 2 — запустите установщик в директории проекта:**
+
+```bash
+apf-codex install
+```
+
+Не хотите глобальной установки? Тот же мастер запускается напрямую из реестра через `npx`:
 
 ```bash
 npx autonomous-product-factory-codex-installer@latest install
@@ -77,7 +91,7 @@ For material UI, use Impeccable during DEVELOP before frontend implementation.
 Или минуя мастер — флагами:
 
 ```bash
-npx autonomous-product-factory-codex-installer@latest install \
+apf-codex install \
   --lang=ru --reasoning-model=gpt-5.6-sol --worker-model=gpt-5.6-terra \
   --reasoning-effort=high --worker-effort=medium --threads=8 --skip-impeccable
 ```
@@ -163,6 +177,7 @@ role-groups.json     # маппинг ролей: reasoning vs worker
 ## Требования
 
 - **Node.js ≥ 20** (только для CLI; установленный скилл не привязан к модели)
+- **npm** — установщик распространяется через npm-реестр (`npm install -g autonomous-product-factory-codex-installer`)
 - **OpenAI Codex** с поддержкой кастомных агентов
 - Python 3.9+ для детерминированных скриптов валидации (в комплекте, вызываются агентами)
 - Опционально: Impeccable (устанавливается автоматически, если не `--skip-impeccable`)

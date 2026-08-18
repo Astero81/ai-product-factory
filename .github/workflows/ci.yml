@@ -36,6 +36,12 @@ jobs:
       - name: Validate Codex bundle
         run: python3 bundle/.agents/skills/autonomous-product-factory/scripts/validate_bundle.py bundle
 
+      - name: Run Node test suite
+        run: npm test
+
+      - name: Run Python test suite
+        run: python3 -m unittest discover -s tests/python -p "test_*.py"
+
   smoke:
     name: Smoke test (install + doctor)
     runs-on: ubuntu-latest

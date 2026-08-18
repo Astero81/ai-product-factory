@@ -29,10 +29,16 @@ Run these before committing:
 # 1. The Codex bundle must pass its own validator
 python3 bundle/.agents/skills/autonomous-product-factory/scripts/validate_bundle.py bundle
 
-# 2. The package must pack cleanly
+# 2. Node unit + integration tests (TOML patching, i18n, installer, CLI end-to-end)
+npm test
+
+# 3. Python tests for all bundled scripts (validators, workflows, runtime service)
+npm run test:python   # or: python3 -m unittest discover -s tests/python -p "test_*.py"
+
+# 4. The package must pack cleanly
 npm pack --dry-run
 
-# 3. CLI entry points must parse
+# 5. CLI entry points must parse
 node --check bin/apf.mjs
 ```
 

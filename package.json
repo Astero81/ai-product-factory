@@ -21,17 +21,20 @@
     "bin",
     "lib",
     "bundle",
+    "!bundle/**/__pycache__/**",
     "role-groups.json",
     "models.json",
     "README.md",
     "README.ru.md",
-    "README-EN.md",
-    "README-RU.md",
     "CHANGELOG.md",
     "PUBLISH.md"
   ],
   "engines": {
     "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test \"tests/unit/*.test.mjs\" \"tests/integration/*.test.mjs\"",
+    "test:python": "python -m unittest discover -s tests/python -p \"test_*.py\""
   },
   "keywords": [
     "codex",

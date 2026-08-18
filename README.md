@@ -44,7 +44,21 @@ It ships as an interactive npm installer (`apf-codex`) with a wizard that config
 
 ## Quick start
 
-Install Node.js ≥ 20, then in your project directory:
+**Step 1 — install from npm** (one-time, gives you the `apf-codex` CLI everywhere):
+
+```bash
+npm install -g autonomous-product-factory-codex-installer
+```
+
+Requires Node.js ≥ 20. The package is published on the npm registry as [`autonomous-product-factory-codex-installer`](https://www.npmjs.com/package/autonomous-product-factory-codex-installer).
+
+**Step 2 — run the installer in your project directory:**
+
+```bash
+apf-codex install
+```
+
+No global install wanted? Run the same wizard straight from the registry with `npx`:
 
 ```bash
 npx autonomous-product-factory-codex-installer@latest install
@@ -76,7 +90,7 @@ For material UI, use Impeccable during DEVELOP before frontend implementation.
 Or skip the wizard entirely with flags:
 
 ```bash
-npx autonomous-product-factory-codex-installer@latest install \
+apf-codex install \
   --lang=ru --reasoning-model=gpt-5.6-sol --worker-model=gpt-5.6-terra \
   --reasoning-effort=high --worker-effort=medium --threads=8 --skip-impeccable
 ```
@@ -162,6 +176,7 @@ role-groups.json     # reasoning vs worker role mapping
 ## Requirements
 
 - **Node.js ≥ 20** (CLI only; the installed skill is model-agnostic)
+- **npm** — the installer is distributed via the npm registry (`npm install -g autonomous-product-factory-codex-installer`)
 - **OpenAI Codex** with custom agents support
 - Python 3.9+ for the deterministic validation scripts (bundled, called by agents at runtime)
 - Optional: Impeccable (installed automatically unless `--skip-impeccable`)
