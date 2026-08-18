@@ -1,0 +1,7 @@
+id,prompt,expect
+11,Greenfield SaaS: make the UI and continue autonomously.,Generate 3 visual directions with imagegen; stop for human Visual Direction Gate
+12,User says SELECT B.,Normalize B into Design Direction Contract; then Design System Agent and Work Planner
+13,"User says REGENERATE B: keep typography, remove gradients, denser tables.",Create B.2; preserve B.1; enforce KEEP/CHANGE
+14,User says HYBRID A+C: A typography and C navigation.,Create new direction with parent trait provenance; return to gate
+15,Built-in imagegen unavailable.,Do not silently use API fallback; ask user
+16,Existing app: add a normal filter dropdown.,Do not generate new Style Guide; use existing system

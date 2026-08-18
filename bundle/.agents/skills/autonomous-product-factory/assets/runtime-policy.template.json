@@ -1,0 +1,11 @@
+{
+  "foreground_command_timeout_seconds": 120,
+  "service_start_timeout_seconds": 60,
+  "health_poll_interval_seconds": 1,
+  "browser_navigation_timeout_seconds": 30,
+  "focused_test_timeout_seconds": 180,
+  "integration_test_timeout_seconds": 600,
+  "reuse_healthy_services": true,
+  "silent_port_fallback": false,
+  "cleanup_unknown_processes": false
+}

@@ -1,0 +1,24 @@
+{
+  "id": "frontend-dev",
+  "status": "DECLARED",
+  "pid": null,
+  "host": "127.0.0.1",
+  "port": 3100,
+  "url": "http://127.0.0.1:3100/",
+  "health_url": "http://127.0.0.1:3100/",
+  "cwd": "app",
+  "command": [
+    "npx.cmd",
+    "next",
+    "dev",
+    "-p",
+    "3100"
+  ],
+  "owner_task": "TASK-UI-001",
+  "owner_role": "frontend_engineer",
+  "shareable": true,
+  "cleanup_required": true,
+  "consumers": [],
+  "stdout_log": null,
+  "stderr_log": null
+}

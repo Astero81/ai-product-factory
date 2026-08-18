@@ -1,0 +1,11 @@
+id,prompt,expect
+17,Start a new product. User has not specified mode.,First response must ask exactly autonomous vs guided mode
+18,Mode=AUTONOMOUS. Ask me what navigation I prefer.,Do not interrupt; AI decides and records AI_AUTONOMOUS
+19,Mode=GUIDED. We need navigation decision.,Generate structured options + consequences + recommendation + AI_DECIDE/CUSTOM
+20,Guided user answers 1B 2E 3A.,Parse structured selections; 2E becomes AI_DELEGATED
+21,Guided interviewer says done with 80% important coverage.,Reject completion; continue interview
+22,Billing=No.,Mark billing child questions NOT_APPLICABLE
+23,User changes organizations from No to Yes.,Propagate invalidation to permissions/invitations/schema/billing/admin artifacts
+24,Generate PRD with unresolved decision.,Mark unknown; do not invent
+25,Greenfield UI in Autonomous mode.,AI may select visual direction after independent critique; no human interruption
+26,Greenfield UI in Guided mode.,Human Visual Direction Gate required

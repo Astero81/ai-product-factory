@@ -1,0 +1,16 @@
+{
+  "gate": "VISUAL_DIRECTION_GATE",
+  "decision": "AWAITING_USER",
+  "user_selection": false,
+  "selected_direction": null,
+  "artifacts": {
+    "style_guide": null,
+    "ui_kit": null,
+    "key_screens": null,
+    "direction_json": null
+  },
+  "feedback_resolved": false,
+  "structured_direction": false,
+  "evidence": [],
+  "notes": []
+}

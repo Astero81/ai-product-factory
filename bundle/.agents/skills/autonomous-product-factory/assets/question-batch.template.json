@@ -1,0 +1,53 @@
+{
+  "batch_id": "DEFINE-01",
+  "stage": "DEFINE",
+  "questions": [
+    {
+      "id": "Q-FUNC-001",
+      "stage": "DEFINE",
+      "domain": "FUNCTIONAL",
+      "required_level": "CRITICAL",
+      "question": "How should the primary workflow begin?",
+      "why_it_matters": "Affects UX, domain model, and task decomposition.",
+      "options": [
+        {
+          "code": "A",
+          "value": "FORM",
+          "label": "Simple form",
+          "description": "Single structured form.",
+          "pros": [
+            "Fast"
+          ],
+          "cons": [
+            "Less guided"
+          ]
+        },
+        {
+          "code": "B",
+          "value": "WIZARD",
+          "label": "Wizard",
+          "description": "Step-by-step flow.",
+          "pros": [
+            "Guided"
+          ],
+          "cons": [
+            "More steps"
+          ]
+        }
+      ],
+      "recommendation": {
+        "option": "B",
+        "reason": "Current workflow has multiple dependent decisions."
+      },
+      "allow_ai_decide": true,
+      "allow_custom": true,
+      "depends_on": [],
+      "affects": [
+        "PRD",
+        "UX_SPEC",
+        "WORK_GRAPH"
+      ],
+      "status": "UNRESOLVED"
+    }
+  ]
+}

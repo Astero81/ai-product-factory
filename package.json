@@ -1,0 +1,47 @@
+{
+  "name": "autonomous-product-factory-codex-installer",
+  "version": "2.7.0",
+  "description": "Interactive installer for Autonomous Product Factory for OpenAI Codex with model and language selection.",
+  "type": "module",
+  "author": "Astero81",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Astero81/ai-product-factory.git"
+  },
+  "homepage": "https://github.com/Astero81/ai-product-factory",
+  "bugs": {
+    "url": "https://github.com/Astero81/ai-product-factory/issues"
+  },
+  "bin": {
+    "apf-codex": "bin/apf.mjs",
+    "autonomous-product-factory": "bin/apf.mjs"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "bundle",
+    "role-groups.json",
+    "models.json",
+    "README.md",
+    "README.ru.md",
+    "README-EN.md",
+    "README-RU.md",
+    "CHANGELOG.md",
+    "PUBLISH.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "codex",
+    "openai",
+    "agents",
+    "subagents",
+    "product-development",
+    "double-diamond",
+    "ai-agents",
+    "skill",
+    "installer"
+  ]
+}

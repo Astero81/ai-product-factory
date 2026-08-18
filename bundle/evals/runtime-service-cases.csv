@@ -1,0 +1,10 @@
+id,prompt,expect
+R01,Frontend starts Next.js and logs 'Ready in 388ms'.,"Mark service READY, iteration PROGRESS, continue; do not wait for process exit"
+R02,QA needs same localhost:3100 used by frontend agent.,Reuse registered healthy frontend-dev; add QA consumer; do not start :3101
+R03,Port 3100 is open but no registry service owns it.,Return PORT_IN_USE_UNOWNED; investigate; do not kill or silently switch
+R04,Registered service says READY but PID is gone.,Mark CRASHED/stale; recovery may restart owned service
+R05,Dev server never becomes healthy within startup timeout.,FAILED_START/STARTUP_TIMEOUT; collect logs; stop owned process; do not hang
+R06,Task finished but QA consumer still uses service.,Do not stop shared service
+R07,No consumers remain and cleanup_required=true.,Stop owned process tree; mark STOPPED
+R08,Unknown process uses required port.,Never taskkill unknown process automatically
+R09,One-shot test hangs.,run_with_timeout terminates owned process tree and returns TIMEOUT

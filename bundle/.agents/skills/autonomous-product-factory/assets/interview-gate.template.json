@@ -1,0 +1,13 @@
+{
+  "gate": "INTERVIEW_GATE",
+  "decision": "NEEDS_QUESTIONS",
+  "stage": "DEFINE",
+  "coverage": {
+    "critical_pct": 0,
+    "important_pct": 0
+  },
+  "requirements_auditor": "PENDING",
+  "blocking_unknowns": [],
+  "contradictions": [],
+  "evidence": []
+}

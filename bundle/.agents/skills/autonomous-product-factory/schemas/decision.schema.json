@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "id",
+    "version",
+    "stage",
+    "domain",
+    "selected",
+    "decision_owner",
+    "status"
+  ],
+  "properties": {
+    "decision_owner": {
+      "enum": [
+        "USER",
+        "AI_AUTONOMOUS",
+        "AI_DELEGATED",
+        "INFERRED"
+      ]
+    },
+    "status": {
+      "enum": [
+        "RESOLVED",
+        "UNRESOLVED",
+        "NOT_APPLICABLE",
+        "INVALIDATED"
+      ]
+    }
+  }
+}

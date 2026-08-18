@@ -1,0 +1,61 @@
+{
+  "gate": "PLANNING_GATE",
+  "decision": "NEEDS_REPLAN",
+  "evaluated_by": "product_critic",
+  "evidence": [],
+  "criteria": [
+    {
+      "name": "solution_selected",
+      "result": "NEEDS_REPLAN",
+      "evidence": ""
+    },
+    {
+      "name": "task_contracts_valid",
+      "result": "NEEDS_REPLAN",
+      "evidence": ""
+    },
+    {
+      "name": "dag_valid",
+      "result": "NEEDS_REPLAN",
+      "evidence": ""
+    },
+    {
+      "name": "acceptance_coverage",
+      "result": "NEEDS_REPLAN",
+      "evidence": ""
+    },
+    {
+      "name": "verification_topology",
+      "result": "NEEDS_REPLAN",
+      "evidence": ""
+    },
+    {
+      "name": "parallel_write_conflicts",
+      "result": "NEEDS_REPLAN",
+      "evidence": ""
+    },
+    {
+      "name": "interfaces_frozen",
+      "result": "NEEDS_REPLAN",
+      "evidence": ""
+    },
+    {
+      "name": "release_blockers_explicit",
+      "result": "NEEDS_REPLAN",
+      "evidence": ""
+    },
+    {
+      "name": "role_assignments_plausible",
+      "result": "NEEDS_REPLAN",
+      "evidence": ""
+    },
+    {
+      "name": "critical_path_identified",
+      "result": "NEEDS_REPLAN",
+      "evidence": ""
+    }
+  ],
+  "blockers": [],
+  "residual_risks": [],
+  "confidence": "Low"
+}

@@ -1,0 +1,110 @@
+{
+  "version": "2.5",
+  "domains": [
+    {
+      "id": "BUSINESS_PRODUCT",
+      "default_stage": "INTAKE",
+      "always_consider": true
+    },
+    {
+      "id": "TARGET_USERS",
+      "default_stage": "DISCOVER",
+      "always_consider": true
+    },
+    {
+      "id": "SCOPE_MVP",
+      "default_stage": "DEFINE",
+      "always_consider": true
+    },
+    {
+      "id": "FUNCTIONAL",
+      "default_stage": "DEFINE",
+      "always_consider": true
+    },
+    {
+      "id": "ROLES_PERMISSIONS",
+      "default_stage": "DEFINE",
+      "always_consider": false
+    },
+    {
+      "id": "UX",
+      "default_stage": "DEFINE",
+      "always_consider": true
+    },
+    {
+      "id": "VISUAL_DESIGN",
+      "default_stage": "DEVELOP",
+      "always_consider": true
+    },
+    {
+      "id": "CONTENT",
+      "default_stage": "DEFINE",
+      "always_consider": false
+    },
+    {
+      "id": "DATA",
+      "default_stage": "DEFINE",
+      "always_consider": true
+    },
+    {
+      "id": "IDENTITY_AUTH",
+      "default_stage": "DEFINE",
+      "always_consider": false
+    },
+    {
+      "id": "BILLING",
+      "default_stage": "DEFINE",
+      "activation_hint": "paid functionality, subscriptions, payments, credits, invoices"
+    },
+    {
+      "id": "INTEGRATIONS",
+      "default_stage": "DEFINE",
+      "activation_hint": "external APIs, webhooks, third-party systems"
+    },
+    {
+      "id": "ADMIN_OPERATIONS",
+      "default_stage": "DEFINE",
+      "activation_hint": "admin/moderation/support/operations"
+    },
+    {
+      "id": "ANALYTICS",
+      "default_stage": "DEFINE",
+      "always_consider": true
+    },
+    {
+      "id": "SECURITY",
+      "default_stage": "DEFINE",
+      "always_consider": true
+    },
+    {
+      "id": "PRIVACY_COMPLIANCE",
+      "default_stage": "DEFINE",
+      "activation_hint": "personal/sensitive/regulated data"
+    },
+    {
+      "id": "NFR",
+      "default_stage": "DEFINE",
+      "always_consider": true
+    },
+    {
+      "id": "LOCALIZATION",
+      "default_stage": "DEFINE",
+      "activation_hint": "multiple languages, currencies, locales, time zones"
+    },
+    {
+      "id": "ARCHITECTURE",
+      "default_stage": "DEVELOP",
+      "always_consider": true
+    },
+    {
+      "id": "DELIVERY_OPERATIONS",
+      "default_stage": "DELIVERY_PLANNING",
+      "always_consider": true
+    },
+    {
+      "id": "AI_SYSTEM",
+      "default_stage": "DEFINE",
+      "activation_hint": "LLM, agents, RAG, model inference, AI automation"
+    }
+  ]
+}

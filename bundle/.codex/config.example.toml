@@ -1,0 +1,9 @@
+# Merge this [agents] section into an existing .codex/config.toml.
+# Do not overwrite unrelated project/user Codex settings.
+
+[agents]
+enabled = true
+max_concurrent_threads_per_session = 8
+
+# Leave default_subagent_model unset because role-specific agent files
+# deliberately choose gpt-5.6 vs gpt-5.6-terra.

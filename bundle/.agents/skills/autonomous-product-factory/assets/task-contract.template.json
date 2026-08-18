@@ -1,0 +1,34 @@
+{
+  "id": "TASK-001",
+  "title": "Bounded executable task",
+  "stage": "DELIVER",
+  "status": "PROPOSED",
+  "role": "backend_engineer",
+  "review_role": "qa_engineer",
+  "capabilities": [],
+  "delivery_priority": "Normal",
+  "risk": "Low",
+  "complexity": 2,
+  "uncertainty": "Low",
+  "release_blocker": false,
+  "critical_path": false,
+  "dependencies": [],
+  "inputs": [],
+  "scope": {
+    "in": [],
+    "out": []
+  },
+  "acceptance_criteria": [
+    "Observable criterion"
+  ],
+  "verification": [
+    "command-or-check"
+  ],
+  "iteration_policy": {
+    "max_execution_iterations": 6,
+    "max_consecutive_no_progress": 2,
+    "max_task_replans": 3
+  },
+  "artifacts": [],
+  "owner_files": []
+}

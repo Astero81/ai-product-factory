@@ -1,0 +1,7 @@
+{
+  "execution_mode": null,
+  "allowed": [
+    "AUTONOMOUS",
+    "GUIDED_FULL_INTERVIEW"
+  ]
+}

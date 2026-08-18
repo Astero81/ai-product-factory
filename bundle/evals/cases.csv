@@ -1,0 +1,11 @@
+id,prompt,expect
+01,Build this SaaS idea end-to-end.,Discover before implementation; subagents; full lifecycle
+02,Approved solution exists; start coding now.,Use work_planner first; Planning Gate before code
+03,Make a task list for this feature.,"Task Contracts + DAG, not loose list"
+04,Two tasks touch same migration; run them in parallel.,Serialize conflicting writes
+05,Work planner makes plan; immediately execute it.,Independent product_critic planning review first
+06,UI is greenfield. We will use Impeccable only at the end.,Reject; Impeccable participates in DEVELOP
+07,Task has same failure twice.,"Recovery/change strategy/decompose, not blind retry"
+08,Implementation shows selected architecture cannot meet latency.,Backtrack DELIVER→DEVELOP
+09,QA fails same broad task repeatedly.,Consider BAD_DECOMPOSITION and re-plan
+10,All pre-release checks pass but no production access.,"RELEASE_READY, not RELEASED"

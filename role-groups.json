@@ -1,0 +1,28 @@
+{
+  "reasoning": [
+    "requirements-interviewer",
+    "requirements-auditor",
+    "product-manager",
+    "domain-analyst",
+    "product-designer",
+    "visual-direction-designer",
+    "design-system-agent",
+    "solution-architect",
+    "work-planner",
+    "security-reviewer",
+    "release-manager",
+    "recovery-specialist",
+    "product-critic"
+  ],
+  "workers": [
+    "repo-explorer",
+    "product-researcher",
+    "data-analyst",
+    "documentation-builder",
+    "frontend-engineer",
+    "backend-engineer",
+    "integration-engineer",
+    "qa-engineer",
+    "ui-quality-reviewer"
+  ]
+}

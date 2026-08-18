@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "id",
+    "status",
+    "pid",
+    "shareable",
+    "cleanup_required",
+    "consumers"
+  ],
+  "properties": {
+    "status": {
+      "enum": [
+        "DECLARED",
+        "STARTING",
+        "READY",
+        "IN_USE",
+        "STOPPING",
+        "STOPPED",
+        "FAILED_START",
+        "CRASHED",
+        "UNHEALTHY",
+        "ORPHANED"
+      ]
+    },
+    "port": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 65535
+    },
+    "consumers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

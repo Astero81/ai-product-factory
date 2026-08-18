@@ -1,0 +1,20 @@
+{
+  "recommended": [
+    {
+      "id": "gpt-5.6-sol",
+      "label_en": "GPT-5.6 Sol — strongest for complex/open-ended reasoning",
+      "label_ru": "GPT-5.6 Sol — максимальное качество для сложных и открытых задач"
+    },
+    {
+      "id": "gpt-5.6-terra",
+      "label_en": "GPT-5.6 Terra — balanced everyday workhorse",
+      "label_ru": "GPT-5.6 Terra — сбалансированная рабочая модель"
+    },
+    {
+      "id": "gpt-5.6-luna",
+      "label_en": "GPT-5.6 Luna — fast for clear/repeatable work",
+      "label_ru": "GPT-5.6 Luna — быстрая модель для понятных повторяемых задач"
+    }
+  ],
+  "custom_allowed": true
+}
