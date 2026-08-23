@@ -100,21 +100,23 @@ apf-codex install \
 
 | Команда | Описание |
 |---|---|
-| `apf-codex install` | Интерактивный мастер установки (по умолчанию) |
+| `apf-codex install` | Интерактивный мастер установки (по умолчанию); `--from=<settings.json>` повторяет установку без вопросов из сохранённых настроек (удобно для CI) |
 | `apf-codex configure` | Повторный мастер с обновлением файлов/моделей/языка |
 | `apf-codex update` | Обновление скилла и субагентов с сохранением настроек |
-| `apf-codex doctor` | Диагностика установки; JSON-отчёт, ненулевой код при ошибках |
+| `apf-codex doctor` | Диагностика установки; JSON-отчёт с расхождениями (drift) относительно бандла, ненулевой код при ошибках |
+| `apf-codex status` | JSON-сводка: версии, настройки, счётчики расхождений |
+| `apf-codex uninstall` | Удаление управляемых артефактов APF; пользовательский контент сохраняется (`--remove-impeccable` удаляет и Impeccable) |
 
 Локальная установка из исходников:
 
 ```bash
-npm exec --yes --package=./autonomous-product-factory-codex-installer-2.7.0.tgz -- apf-codex install
+npm exec --yes --package=./autonomous-product-factory-codex-installer-2.8.0.tgz -- apf-codex install
 ```
 
 ## Что устанавливается
 
 ```text
-.agents/skills/autonomous-product-factory/   # SKILL.md + 45 референсов + 25 детерминированных скриптов
+.agents/skills/autonomous-product-factory/   # SKILL.md + 44 референса + 27 детерминированных скриптов
 .codex/agents/                              # 22 специализированных субагента (модели инжектятся)
 .codex/config.toml                          # включение агентов, параллельность (бэкап, если был)
 AGENTS.md                                   # управляемый блок настроек APF (ваш контент сохраняется)
@@ -164,8 +166,8 @@ lib/                 # движок инсталлятора, i18n, TOML-ред�
 bundle/              # что устанавливается в целевой проект
   .agents/skills/autonomous-product-factory/
     SKILL.md         # плейбук фабрики
-    references/      # 45 политик-документов
-    scripts/         # 25 детерминированных помощников валидации
+    references/      # 44 политик-документов
+    scripts/         # 27 детерминированных помощников валидации
     assets/          # шаблоны гейтов/задач/решений
     schemas/         # JSON-схемы контрактов
   .codex/agents/     # 22 определения субагентов

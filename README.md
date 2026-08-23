@@ -99,21 +99,23 @@ apf-codex install \
 
 | Command | Description |
 |---|---|
-| `apf-codex install` | Interactive installation wizard (default) |
+| `apf-codex install` | Interactive installation wizard (default); `--from=<settings.json>` re-installs headlessly from saved settings (CI-friendly) |
 | `apf-codex configure` | Re-run the wizard and refresh files/models/language |
 | `apf-codex update` | Refresh skill + agents, preserving your saved settings |
-| `apf-codex doctor` | Verify the installation; prints JSON diagnostics, exits non-zero on errors |
+| `apf-codex doctor` | Verify the installation; JSON diagnostics incl. drift vs bundle, exits non-zero on errors |
+| `apf-codex status` | JSON summary: versions, settings, drift counters |
+| `apf-codex uninstall` | Remove APF-managed artifacts; your own content survives (`--remove-impeccable` also removes Impeccable) |
 
 Local install from source:
 
 ```bash
-npm exec --yes --package=./autonomous-product-factory-codex-installer-2.7.0.tgz -- apf-codex install
+npm exec --yes --package=./autonomous-product-factory-codex-installer-2.8.0.tgz -- apf-codex install
 ```
 
 ## What gets installed
 
 ```text
-.agents/skills/autonomous-product-factory/   # SKILL.md + 45 references + 25 deterministic scripts
+.agents/skills/autonomous-product-factory/   # SKILL.md + 44 references + 27 deterministic scripts
 .codex/agents/                              # 22 specialized Codex subagents (model/effort injected)
 .codex/config.toml                          # agents enabled, concurrency (backed up if existed)
 AGENTS.md                                   # managed APF settings block (preserves your content)
@@ -163,8 +165,8 @@ lib/                 # installer engine, i18n, TOML editing, prompts
 bundle/              # what gets installed into the target project
   .agents/skills/autonomous-product-factory/
     SKILL.md         # the factory playbook
-    references/      # 45 policy documents
-    scripts/         # 25 deterministic validation helpers
+    references/      # 44 policy documents
+    scripts/         # 27 deterministic validation helpers
     assets/          # gate/task/decision templates
     schemas/         # JSON schemas for contracts
   .codex/agents/     # 22 subagent definitions

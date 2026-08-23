@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "APF Lifecycle Checkpoint Envelope",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "checkpoint_id",
+    "created_at",
+    "phase",
+    "status",
+    "artifact_hashes",
+    "payload_hash"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "checkpoint_id": { "type": "string", "pattern": "^CKPT-[0-9]{4,}$" },
+    "created_at": { "type": "string", "format": "date-time" },
+    "initiative_dir": { "type": "string" },
+    "phase": {
+      "enum": [
+        "EXECUTION_MODE", "ADAPTIVE_INTAKE", "DISCOVER", "DEFINE", "DEVELOP",
+        "VISUAL_DIRECTION", "DELIVERY_PLANNING", "DELIVER", "RELEASE", "OBSERVE",
+        "STOPPED", "BLOCKED"
+      ]
+    },
+    "status": {
+      "enum": [
+        "ACTIVE", "GATE_PENDING", "GATE_PASS", "GATE_FAIL",
+        "PAUSED", "NEEDS_EVIDENCE", "COMPLETE"
+      ]
+    },
+    "gate": { "type": "string" },
+    "note": { "type": "string" },
+    "artifact_hashes": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    },
+    "payload_hash": { "type": "string" }
+  }
+}

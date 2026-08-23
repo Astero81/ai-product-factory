@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "APF Usage Ledger (JSONL line shape)",
+  "type": "object",
+  "required": [
+    "ts",
+    "initiative_id",
+    "task_id",
+    "role",
+    "model",
+    "tokens_in",
+    "tokens_out"
+  ],
+  "properties": {
+    "ts": { "type": "string", "format": "date-time" },
+    "initiative_id": { "type": "string", "minLength": 1 },
+    "task_id": { "type": ["string", "null"] },
+    "role": { "type": ["string", "null"] },
+    "model": { "type": "string" },
+    "tokens_in": { "type": "integer", "minimum": 0 },
+    "tokens_out": { "type": "integer", "minimum": 0 },
+    "cost_usd": { "type": "number", "minimum": 0 }
+  }
+}

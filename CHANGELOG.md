@@ -3,6 +3,25 @@
 All notable changes to **Autonomous Product Factory** are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.8.0] — 2026-08-23
+
+### Added
+
+- Lifecycle continuity pack (skill v2.8):
+  - `checkpoint.py` + `references/checkpoint-policy.md` + `schemas/checkpoint.schema.json` — immutable sha256-verified checkpoints per initiative (`create/verify/latest/list/resume-plan`); SKILL.md startup protocol now resumes verified state instead of restarting;
+  - `validate_budget.py` + `references/budget-policy.md` + `schemas/usage-ledger.schema.json` — deterministic token/cost Budget Gate from an append-only usage ledger (exit 0 within / 2 over / 1 malformed); wired into DELIVER preflight and the RELEASE gate;
+  - `record_metric.py` + `references/telemetry-policy.md` — append-only lifecycle event ledger (`events.jsonl`) with `append`/`validate` modes;
+  - `export_issues.py` + `references/external-tracker-sync.md` — one-way work graph → GitHub Issues NDJSON export with reconciliation footer.
+- Installer CLI:
+  - `apf-codex status` — JSON summary of installation, versions, settings, drift counters;
+  - `apf-codex uninstall` — removes only APF-managed artifacts (agent whitelist, managed config keys, managed AGENTS.md block) with backups; user content, initiative data, foreign agents and Impeccable survive unless `--remove-impeccable`;
+  - `install --from=<settings.json>` — headless re-install from saved settings, CLI flags override (CI-friendly);
+  - `doctor` drift detection: missing installed files → errors, modified/extra → warnings (agents compared after re-patching templates with current settings).
+
+### Fixed
+
+- README structure counts corrected to actual bundle contents (44 references / 27 scripts).
+
 ## [2.7.3] — 2026-08-18
 
 ### Fixed

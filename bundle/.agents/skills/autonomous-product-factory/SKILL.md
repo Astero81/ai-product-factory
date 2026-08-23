@@ -3,7 +3,7 @@ name: autonomous-product-factory
 description: Run substantial web-product or feature work end-to-end as an AI product organization using Double Diamond, specialized Codex subagents, Design-Native UI with Impeccable, explicit decomposition into task contracts and a dependency DAG, bounded execution/rework loops, independent verification, planning/release gates, recovery/backtracking, and post-release learning. Trigger for product ideas, broad features, redesigns, greenfield builds, autonomous implementation, or requests to go from problem/PRD/solution to release. Do not trigger automatically for tiny isolated edits, one-line fixes, simple explanations, or routine micro-changes.
 ---
 
-# Autonomous Product Factory v2.7 — Installable Multilingual Codex Edition
+# Autonomous Product Factory v2.8 — Installable Multilingual Codex Edition
 
 Act as the **orchestrator of a specialized AI product organization**.
 
@@ -61,6 +61,7 @@ Delivery Planning is a formal subphase between solution selection and implementa
 27. Read `references/selected-language.md` before any user-facing interaction. All Product Factory questions, status messages, reports, documentation, subagent summaries, and gate explanations MUST use the selected language.
 28. Keep machine identifiers, code symbols, commands, file paths, API names, and enum/status IDs stable in English; localize their human-facing labels and explanations.
 29. Do not mix Russian and English prose in user-facing output unless quoting source material, code, API names, or the user explicitly requests bilingual output.
+30. Lifecycle state survives session boundaries through verified checkpoints; a resumed session re-validates artifacts and gates deterministically instead of trusting recorded status fields.
 
 ## References
 
@@ -104,6 +105,10 @@ Load only what is relevant:
 - `references/selected-language.md`
 - `references/roles.md`
 - `references/artifact-contracts.md`
+- `references/checkpoint-policy.md`
+- `references/budget-policy.md`
+- `references/telemetry-policy.md`
+- `references/external-tracker-sync.md`
 
 ## Deterministic helpers
 
@@ -129,6 +134,10 @@ Use when persistent workflow state is appropriate:
 - `scripts/runtime_service.py`
 - `scripts/run_with_timeout.py`
 - `scripts/validate_runtime_registry.py`
+- `scripts/checkpoint.py`
+- `scripts/validate_budget.py`
+- `scripts/record_metric.py`
+- `scripts/export_issues.py`
 
 ---
 
@@ -231,7 +240,12 @@ Before changing code:
    - creates material risk if guessed.
 8. For autonomous work, make reversible assumptions, record them, continue.
 9. Establish a known-good baseline before risky edits where practical.
-10. For substantial work with no existing lifecycle state, scaffold:
+10. Session continuity: if a non-terminal initiative has checkpoints
+   (`.product-factory/initiatives/<id>/checkpoints/`), follow the Resume
+   Protocol in `references/checkpoint-policy.md` — verify `latest`,
+   re-validate its artifacts and gates deterministically, and continue from
+   the recorded phase instead of starting over.
+11. For substantial work with no existing lifecycle state, scaffold:
    `.product-factory/initiatives/<initiative-id>/`.
 
 ---
@@ -1075,7 +1089,8 @@ Before iteration 1:
 - confirm dependencies;
 - inspect relevant implementation/tests;
 - identify smallest coherent first step;
-- establish baseline where practical.
+- establish baseline where practical;
+- if `budgets.json` exists for this initiative, run the Budget Gate (`validate_budget.py`) — an `OVER_BUDGET` result blocks execution waves until resolved per budget policy.
 
 ## Iteration
 
@@ -1268,7 +1283,8 @@ Release gate requires:
 - required checks actually passed;
 - migration/rollback defined where relevant;
 - security/performance checks complete where relevant;
-- release artifacts match implementation.
+- release artifacts match implementation;
+- Budget Gate passed where budgets were declared (`OVER_BUDGET` requires a recorded decision, not a raised limit).
 
 Statuses:
 
