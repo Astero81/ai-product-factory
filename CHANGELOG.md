@@ -3,6 +3,15 @@
 All notable changes to **Autonomous Product Factory** are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.8.1] — 2026-08-23
+
+### Fixed
+
+- CI on Linux runners (regressions surfaced by the 2.8.0 push, all latent cross-platform bugs):
+  - `npm test` used quoted glob arguments that Node 20's `--test` does not expand (`Could not find 'tests/unit/*.test.mjs'`); switched to directory discovery, which works identically on Node 20 and 22;
+  - `runtime_service.py start`: liveness-only readiness declared READY before an immediately-crashing child could exit (race lost on fast Linux hosts); readiness now waits one poll interval and requires the process to still be alive;
+  - `new_initiative.py`: slug kept uppercase (`My-Idea`), which broke idempotent directory checks on case-sensitive filesystems; slugs are now lowercased deterministically.
+
 ## [2.8.0] — 2026-08-23
 
 ### Added

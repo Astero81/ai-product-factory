@@ -12,7 +12,7 @@ POLICY = {
 }
 
 def slug(s):
-    return re.sub(r"[^A-Za-z0-9._-]+", "-", s.strip()).strip("-") or "initiative"
+    return re.sub(r"[^a-z0-9._-]+", "-", s.strip().lower()).strip("-") or "initiative"
 
 p = argparse.ArgumentParser()
 p.add_argument("--id", required=True)

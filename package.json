@@ -1,6 +1,6 @@
 {
   "name": "autonomous-product-factory-codex-installer",
-  "version": "2.8.0",
+  "version": "2.8.1",
   "description": "Interactive installer for Autonomous Product Factory for OpenAI Codex with model and language selection.",
   "type": "module",
   "author": "Astero81",
@@ -33,7 +33,7 @@
     "node": ">=20"
   },
   "scripts": {
-    "test": "node --test \"tests/unit/*.test.mjs\" \"tests/integration/*.test.mjs\"",
+    "test": "node --test",
     "test:python": "python -m unittest discover -s tests/python -p \"test_*.py\""
   },
   "keywords": [

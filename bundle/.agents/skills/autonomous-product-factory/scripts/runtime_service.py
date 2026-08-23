@@ -213,7 +213,7 @@ def cmd_start(a: argparse.Namespace) -> int:
     deadline = time.time() + a.startup_timeout
     ready = False
     while time.time() < deadline:
-        if not process_alive(proc.pid):
+        if proc.poll() is not None:
             record["status"] = "FAILED_START"
             record["updated_at"] = now()
             save_registry(registry, reg)
@@ -227,8 +227,11 @@ def cmd_start(a: argparse.Namespace) -> int:
         elif port is not None:
             ready = tcp_open(a.host, port)
         else:
-            # Process-liveness-only readiness is deliberately weaker.
-            ready = True
+            # Process-liveness-only readiness: give an immediately-crashing
+            # child one interval to die before declaring READY. poll() reaps
+            # the child, so a finished zombie is correctly seen as dead.
+            time.sleep(a.poll_interval)
+            ready = proc.poll() is None
 
         if ready:
             record["status"] = "READY"
